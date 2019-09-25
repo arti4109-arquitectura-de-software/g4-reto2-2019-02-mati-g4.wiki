@@ -8,7 +8,6 @@ El POS se encarga de generar una factura ,registrarla y entregar al cliente sea 
 ### Estilo de arquitectura 
 
 La solución en general maneja una comunicación cliente servidor ,donde el cliente es el POS y el servidor web corresponde al otro componente.
-
 ![](https://www.lucidchart.com/documents/edit/1cb17af8-5bd8-4431-89ab-7a1605f9753d/0_0)
 
 ## 1. Disponibilidad 
