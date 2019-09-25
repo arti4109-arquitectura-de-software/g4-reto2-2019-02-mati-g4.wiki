@@ -5,7 +5,7 @@
 
 El POS se encarga de generar una factura ,registrarla y entregar al cliente sea por medio físico o digital, luego de este proceso  la factura se almacena de manera local en el POS y luego es sincronizada al servidor web que se encarga de realizar las respectivas validaciones de los datos de facturación , es almacenada ,se procesa para que tenga la forma del contrato del servicio que permite integrarlo con la Dian y es enviado , luego se envía una petición al servicio de la Dian para validar que la factura por parte del servicio externo haya sido procesado de forma satisfactoria.  
 
-
+![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Diagrama%20de%20flujo%20.png)
 
 ### Estilo de arquitectura 
 
