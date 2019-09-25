@@ -5,6 +5,11 @@
 
 El POS se encarga de generar una factura ,registrarla y entregar al cliente sea por medio físico o digital, luego de este proceso  la factura se almacena de manera local en el POS y luego es sincronizada al servidor web que se encarga de realizar las respectivas validaciones de los datos de facturación , es almacenada ,se procesa para que tenga la forma del contrato del servicio que permite integrarlo con la Dian y es enviado , luego se envía una petición al servicio de la Dian para validar que la factura por parte del servicio externo haya sido procesado de forma satisfactoria.  
 
+### Estilo de arquitectura 
+
+La solución en general maneja una comunicación cliente servidor ,donde el cliente es el POS y el servidor web corresponde al otro componente.
+
+![](https://www.lucidchart.com/documents/edit/1cb17af8-5bd8-4431-89ab-7a1605f9753d/0_0)
 
 ## 1. Disponibilidad 
 
@@ -15,19 +20,10 @@ En una operación normal el POS y servidor web deben tener la misma información
 Las estrategias para garantizar la operación normal son las siguientes:
 
 * Almacenar de manera local los datos de facturación que no se hayan sincronizado
-* Validar la conexión con el servidor al momento de abrir caja para revisión de los problemas de conexión a nivel físico 
-  que puedan estar pasando.
+* Validar la conexión con el servidor al momento de iniciar un turno para revisión de los problemas de conexión a nivel 
+  físico que puedan estar pasando.
 
 Puede suceder que las facturas lleguen al servidor web pero al momento de validar la información o almacenarla tienen algún problema se notificara al POS, el POS marcara las facturas que tuvieron problemas y almacenaran el tipo de conflicto que tuvieron para luego ,tratar de reenviarla y en caso de que no sea posible hacer un reenvió ,revisar la falla ,ajustarla y volverla a enviar.
-
-Las validaciones contempladas por el servidor web son las siguientes.
-
-1. Que el formato y estructura de los datos de facturación cumplan con lo estipulado.
-2. Que exista un numero de facturación que coincida con los asignados al POS.
-3. Que no exista una factura repetida.
-4. Que los valores de facturación coincidan con  una información congruente a los productos ofrecidos.
-5. Que la autenticación sea valida.
-6. Que la persona que realizo la factura coincida con los cajeros asignados al POS.
 
 Las estrategias para asegurar de que siempre una factura pueda ser recibida del POS al servidor web son:
 
@@ -36,6 +32,58 @@ Las estrategias para asegurar de que siempre una factura pueda ser recibida del 
 * Se almacena en el servidor web el problema de facturación , con datos importantes como los datos de facturación ,la 
   fecha de envió, donde hubo el problema  ,que POS genero el inconveniente. 
 * Se envía una alerta a los POS si el numero de facturas fallidas en un POS supera las 4 facturas , también si el total de 
-  facturas del servidor web sin procesar alcanza un numero de 30 o si hay facturas con mas de dos días sin procesar.     
+  facturas del servidor web sin procesar alcanza un numero de 30 o si hay facturas con mas de dos días sin procesar.
+
+## 2.Integridad
+
+  Se desea que todos los datos de facturación almacenados en el servidor web luego de sincronizar con el POS cumplan con 
+  unas validaciones del sistema y de  negocio.
+
+ Las validaciones del sistema ha tener en cuenta son las siguientes.
+ 
+ * Que la información provenga de rutas conocidas
+ * Validar que no exista una suplantación en estas rutas
+ * Que la información no se haya modificado en el momento de transportarse
+ * Que la información cumpla con el contrato estipulado
+ * Que no se denieguen servicios
+
+  Las estrategias para cumplir con las validaciones del sistema son.
+
+ 1. Establecer comunicación por medio de protocolo https.
+ 2. Tener un listado de las ips de los POS y denegar cualquier solicitud hecha desde una ip que no corresponda.
+ 3. Tener un hasing para validar si el POS que envió los datos de facturación no sea suplantado.
+ 4. El contrato con lleva validaciones como , tipo de datos ,longitud de los datos ,que la petición no admita peticiones 
+    que tenga campos adicionales a los estipulados.
+ 5. Guarda la trazabilidad generada por la peticiones.
+ 6. Guardar un log de eventos con los fallos.
+
+ Las validaciones de negocio son las siguientes.
+ 
+ * Que el formato y estructura de los datos de facturación cumplan con lo estipulado.
+ * Que exista un numero de facturación que coincida con los asignados al POS.
+ * Que no exista una factura repetida.
+ * Que los valores de facturación coincidan con  una información congruente a los productos ofrecidos.
+ * Que la autenticación sea valida.
+ * Que la persona que realizo la factura coincida con los cajeros asignados al POS.
+ * Denegar peticiones si quien las envía genera mas de 10 fallas.
+ 
+ Las estrategias para cumplir con las validaciones de negocio.
+ 
+ 1.Se genera un canal de comunicación del servidor web al POS ,para enviar cualquier problema al momento de sincronizar 
+ una factura.
+ 2.Se almacena en el servidor web el problema de facturación , con datos importantes como los datos de facturación ,la 
+  fecha de envió, donde hubo el problema,que POS genero el inconveniente. 
+ 3.Se envía una alerta a los POS si el numero de facturas fallidas en un POS supera las 4 facturas , también si el total 
+   de facturas del servidor web sin procesar alcanza un numero de 30 o si hay facturas con mas de dos días sin procesar.
+ 4. Tener un listado de los productos y los valores ,para validar que los datos ingresados sean de manera congruente.
+ 5. Asignar a los POS números de factura fijos.
+
+
+
+
+
+  
+
+  
 
 
