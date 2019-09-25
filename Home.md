@@ -43,11 +43,16 @@ Las estrategias para asegurar de que siempre una factura pueda ser recibida del 
   facturas del servidor web sin procesar alcanza un numero de 30 o si hay facturas con mas de dos días sin procesar.
 
 ### Experimento 
-
+ 
+    El punto de sensibilidad que se desea revisar es en el lado del cliente la generación de alertas si esta enviando 
+    alguna alerta en el caso de las reglas estipuladas en la estrategia y que estas contemplen todos los casos de 
+    disponibilidad. 
 
 ### Resultados.
-
- * El sistema se puede restablecer de una manera efectiva ya que existe una validación ,de si es posible 
+  El sistema alerta de manera satisfactoria los casos planteados en la estrategia , pero la estrategia no es suficiente 
+  para cumplir con el ASR de disponibilidad al 100% ya que si se hace una limpieza en cache del navegador la información 
+  de facturación no es posible validarla , ademas si los módulos encargados de realizar la validación y generación de 
+ alarmas caen no son posible recuperar en su totalidad.
 
 ## 2.Integridad
 
@@ -97,6 +102,11 @@ Las estrategias para asegurar de que siempre una factura pueda ser recibida del 
  Se plantea un punto de sensibilidad en el websocket que esta entre POS y el servidor web ,generando cada uno de los casos 
  en el que el sistema genera algún fallo.
 
+### Resultado
+
+ Se logra cumplir con el 100% de validaciones previstas para garantizar la integridad de los datos ,y se logra visualizar 
+ cualquier tipo de inconveniente para dar solución y garantizar que en menos de 10 minutos se conoce si se tiene un ataque  
+ de integridad.
 
 
 
