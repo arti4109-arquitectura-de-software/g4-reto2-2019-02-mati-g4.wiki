@@ -11,6 +11,10 @@ La solución en general maneja una comunicación cliente servidor ,donde el clie
 
 ![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Diagrama%20de%20despliegue%20base.png)
 
+Para la aplicación del servidor web se usa una arquitectura en capas,para la capa general se usa un PACE el cual en su capa de aplicación se implementa un TIER 3.
+
+
+
 ## 1. Disponibilidad 
 
 Se desea que el 100% de las facturas generadas por los POS sean recibidas por el servidor web , el servidor web al recibir los datos de facturación validara la información y siguiente almacenara los datos para continuar con el proceso descrito anteriormente.
