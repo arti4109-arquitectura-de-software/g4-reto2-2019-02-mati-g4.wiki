@@ -42,6 +42,13 @@ Las estrategias para asegurar de que siempre una factura pueda ser recibida del 
 * Se envía una alerta a los POS si el numero de facturas fallidas en un POS supera las 4 facturas , también si el total de 
   facturas del servidor web sin procesar alcanza un numero de 30 o si hay facturas con mas de dos días sin procesar.
 
+### Experimento 
+
+
+### Resultados.
+
+ * El sistema se puede restablecer de una manera efectiva ya que existe una validación ,de si es posible 
+
 ## 2.Integridad
 
   Se desea que todos los datos de facturación almacenados en el servidor web luego de sincronizar con el POS cumplan con 
@@ -86,7 +93,7 @@ Las estrategias para asegurar de que siempre una factura pueda ser recibida del 
  4. Tener un listado de los productos y los valores ,para validar que los datos ingresados sean de manera congruente.
  5. Asignar a los POS números de factura fijos.
 
-
+### Experimento
  Se plantea un punto de sensibilidad en el websocket que esta entre POS y el servidor web ,generando cada uno de los casos 
  en el que el sistema genera algún fallo.
 
