@@ -9,6 +9,7 @@ El POS se encarga de generar una factura ,registrarla y entregar al cliente sea 
 
 La solución en general maneja una comunicación cliente servidor ,donde el cliente es el POS y el servidor web corresponde al otro componente.
 
+![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Diagrama%20de%20despliegue%20base.png)
 
 ## 1. Disponibilidad 
 
