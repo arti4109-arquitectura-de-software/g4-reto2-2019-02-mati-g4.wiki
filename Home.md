@@ -99,6 +99,7 @@ Las estrategias para asegurar de que siempre una factura pueda ser recibida del 
  5. Asignar a los POS números de factura fijos.
 
 ### Experimento
+
  Se plantea un punto de sensibilidad en el websocket que esta entre POS y el servidor web ,generando cada uno de los casos 
  en el que el sistema genera algún fallo.
 
