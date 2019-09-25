@@ -13,7 +13,7 @@ La solución en general maneja una comunicación cliente servidor ,donde el clie
 
 Para la aplicación del servidor web se usa una arquitectura en capas,para la capa general se usa un PACE el cual en su capa de aplicación se implementa un TIER 3.
 
-
+![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Arquitectura%20en%20capas.png)
 
 ## 1. Disponibilidad 
 
