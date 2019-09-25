@@ -19,6 +19,8 @@ Para la aplicación del servidor web se usa una arquitectura en capas,para la ca
 
 Para la arquitectura del pos se basa en un estilo por componentes.
 
+![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Diagrama%20de%20componentes%20del%20modelo%20funcional%20cliente.png)
+
 ## 1. Disponibilidad 
 
 Se desea que el 100% de las facturas generadas por los POS sean recibidas por el servidor web , el servidor web al recibir los datos de facturación validara la información y siguiente almacenara los datos para continuar con el proceso descrito anteriormente.
