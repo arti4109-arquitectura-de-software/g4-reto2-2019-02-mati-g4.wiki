@@ -5,21 +5,21 @@
 
 El POS se encarga de generar una factura ,registrarla y entregar al cliente sea por medio físico o digital, luego de este proceso  la factura se almacena de manera local en el POS y luego es sincronizada al servidor web que se encarga de realizar las respectivas validaciones de los datos de facturación , es almacenada ,se procesa para que tenga la forma del contrato del servicio que permite integrarlo con la Dian y es enviado , luego se envía una petición al servicio de la Dian para validar que la factura por parte del servicio externo haya sido procesado de forma satisfactoria.  
 
-![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Diagrama%20de%20flujo%20.png)
+![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/imagenes/Diagrama%20de%20flujo%20.png)
 
 ### Estilo de arquitectura 
 
 La solución en general maneja una comunicación cliente servidor ,donde el cliente es el POS y el servidor web corresponde al otro componente.
 
-![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Diagrama%20de%20despliegue%20base.png)
+![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/imagenes/Diagrama%20de%20despliegue%20base.png)
 
 Para la aplicación del servidor web se usa una arquitectura en capas,para la capa general se usa un PACE el cual en su capa de aplicación se implementa un TIER 3.
 
-![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Arquitectura%20en%20capaz.PNG)
+![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/imagenes/Arquitectura%20en%20capaz.PNG)
 
 Para la arquitectura del pos se basa en un estilo por componentes.
 
-![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/Diagrama%20de%20componentes%20del%20modelo%20funcional%20cliente.png)
+![](https://github.com/arti4109-arquitectura-de-software/g4-reto2-2019-02-mati-g4/blob/master/imagenes/Diagrama%20de%20componentes%20del%20modelo%20funcional%20cliente.png)
 
 ## 1. Disponibilidad 
 
